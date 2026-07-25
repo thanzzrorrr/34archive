@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Do You Love Me?</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+
+      background-image: url('https://i.postimg.cc/jdfMpH4c/Free-Monthly-Digital-Wallpapers-Simplified-by-Emily-Ley.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255,255,255,0.85);
+      padding: 30px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      position: relative;
+      width: 280px;
+    }
+
+    img {
+      width: 150px;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      margin-top: 20px;
+      position: relative;
+    }
+
+    button {
+      padding: 10px 25px;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: #ccc;
+      position: absolute;
+      right: 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <img src="https://i.postimg.cc/QCyk7PbJ/1.jpg">
+  <h2>Do you love me? 💖</h2>
+
+  <div class="btn-group">
+    <button class="yes" onclick="yesClick()">Yes</button>
+    <button class="no" id="noBtn">No</button>
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+
+  function moveButton() {
+    const container = document.querySelector(".container");
+    const rect = container.getBoundingClientRect();
+
+    const x = Math.random() * (rect.width - 80);
+    const y = Math.random() * (rect.height - 40);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  noBtn.addEventListener("mouseover", moveButton);
+  noBtn.addEventListener("click", function(e) {
+    e.preventDefault();
+    moveButton();
+  });
+
+  function yesClick() {
+    window.location.href = "love.html";
+  }
+</script>
+
+</body>
+</html>
